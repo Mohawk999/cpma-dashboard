@@ -10,7 +10,7 @@ type SegmentFilter = 'all' | 'Customer' | 'Vendor' | 'exhibitor';
 const DRAFT_STORAGE_KEY = 'cpma_email_drafts';
 
 function generateEmailTemplate(company: Company): string {
-  const firstAttendee = company.attendee_names_with_titles?.split(';')[0] || '';
+  const firstAttendee = company.attendee_names_with_titles?.split('|')[0] || '';
   const firstName = firstAttendee.split('(')[0].trim().split(' ')[0] || 'there';
   const location = company.location_city ? ` (${company.location_city})` : '';
   

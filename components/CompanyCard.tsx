@@ -105,7 +105,7 @@ export default function CompanyCard({ company, compact = false }: CompanyCardPro
               <span className="font-medium">{company.attendee_count} Attendee{company.attendee_count !== 1 ? 's' : ''}</span>
             </div>
             <ul className="space-y-1">
-              {company.attendee_names_with_titles.split(';').map((attendee, i) => (
+              {company.attendee_names_with_titles.split('|').map((attendee, i) => (
                 <li key={i} className="text-sm text-gray-700">
                   {attendee.trim()}
                 </li>
@@ -121,7 +121,7 @@ export default function CompanyCard({ company, compact = false }: CompanyCardPro
               <span className="font-medium">Email</span>
             </div>
             <div className="space-y-1">
-              {company.attendee_emails.split(';').map((email, i) => (
+              {company.attendee_emails.split('|').map((email, i) => (
                 <a
                   key={i}
                   href={`mailto:${email.trim()}`}
@@ -141,7 +141,7 @@ export default function CompanyCard({ company, compact = false }: CompanyCardPro
               <span className="font-medium">LinkedIn</span>
             </div>
             <div className="space-y-1">
-              {company.attendee_linkedin_profiles.split(';').map((url, i) => (
+              {company.attendee_linkedin_profiles.split('|').map((url, i) => (
                 <a
                   key={i}
                   href={url.trim()}
